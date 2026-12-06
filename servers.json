@@ -1,0 +1,10 @@
+
+{
+  "servers": [
+    {
+      "name": "My Personal Anisette V3",
+      "address": "https://sidestore-anisette-5f9x.onrender.com",
+      "kind": 2
+    }
+  ]
+}
