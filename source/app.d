@@ -187,6 +187,19 @@ int main(string[] args) {
 
 class AnisetteService {
 	@method(HTTPMethod.GET)
+    @path("/health")
+    void healthCheck(HTTPServerRequest req, HTTPServerResponse res) {
+        JSONValue responseJson = [
+            "status": "ok",
+            "service": "anisette-v3-server"
+        ];
+
+        res.headers["Cache-Control"] = "no-store";
+        res.writeBody(
+            responseJson.toString(),
+            "application/json"
+        );
+    }	
 	@path("/")
 	void handleV1Request(HTTPServerRequest req, HTTPServerResponse res) {
 		import std.datetime.systime;
